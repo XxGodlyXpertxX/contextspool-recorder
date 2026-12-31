@@ -32,13 +32,13 @@ Der Desktop-Build richtet sich an Windows x64. Sie benötigen Git und Zugriff au
 **Quellcode klonen**
 
 ```powershell
-git clone https://github.com/XxGodlyXpertxX/contextspool-publication.git
+git clone https://github.com/XxGodlyXpertxX/contextspool-recorder.git
 ```
 
 **Repository öffnen**
 
 ```powershell
-cd contextspool-publication
+cd contextspool-recorder
 ```
 
 **Lokal bauen und installieren**
@@ -255,5 +255,5 @@ Der eigene ContextSpool-Quellcode steht unter Apache-2.0. Beachten Sie die Lizen
   <a href="../tr/README.md">Türkçe</a>
 </p>
 
-<p>Englische Quelle: <a href="https://github.com/XxGodlyXpertxX/contextspool-publication/blob/main/README.md">Git blob 30f1681b4333036ae55fc2dcc05dd02915da8206</a> · [Übersetzungsleitfaden](../../../docs/translations/README.md)</p>
+<p>Englische Quelle: <a href="https://github.com/XxGodlyXpertxX/contextspool-recorder/blob/main/README.md">Git blob fa1407dc2ca1b77a6a3a2c3815508b011ff0c647</a> · [Übersetzungsleitfaden](../../../docs/translations/README.md)</p>
 

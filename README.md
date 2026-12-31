@@ -43,13 +43,13 @@ The desktop source build targets Windows x64. You need Git and access to the rep
 **Clone the source**
 
 ```powershell
-git clone https://github.com/XxGodlyXpertxX/contextspool-publication.git
+git clone https://github.com/XxGodlyXpertxX/contextspool-recorder.git
 ```
 
 **Enter the checkout**
 
 ```powershell
-cd contextspool-publication
+cd contextspool-recorder
 ```
 
 **Build and install locally**

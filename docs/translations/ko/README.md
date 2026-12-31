@@ -32,13 +32,13 @@
 **소스 복제**
 
 ```powershell
-git clone https://github.com/XxGodlyXpertxX/contextspool-publication.git
+git clone https://github.com/XxGodlyXpertxX/contextspool-recorder.git
 ```
 
 **저장소로 이동**
 
 ```powershell
-cd contextspool-publication
+cd contextspool-recorder
 ```
 
 **로컬 빌드 및 설치**
@@ -255,5 +255,5 @@ ContextSpool 자체 소스 코드는 Apache-2.0으로 라이선스됩니다. 의
   <a href="../tr/README.md">Türkçe</a>
 </p>
 
-<p>영어 원문: <a href="https://github.com/XxGodlyXpertxX/contextspool-publication/blob/main/README.md">Git blob 30f1681b4333036ae55fc2dcc05dd02915da8206</a> · [번역 가이드](../../../docs/translations/README.md)</p>
+<p>영어 원문: <a href="https://github.com/XxGodlyXpertxX/contextspool-recorder/blob/main/README.md">Git blob fa1407dc2ca1b77a6a3a2c3815508b011ff0c647</a> · [번역 가이드](../../../docs/translations/README.md)</p>
 

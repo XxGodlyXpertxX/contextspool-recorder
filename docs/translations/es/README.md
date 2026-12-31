@@ -32,13 +32,13 @@ La compilación de escritorio es para Windows x64. Necesita Git y acceso a este 
 **Clonar el código**
 
 ```powershell
-git clone https://github.com/XxGodlyXpertxX/contextspool-publication.git
+git clone https://github.com/XxGodlyXpertxX/contextspool-recorder.git
 ```
 
 **Entrar en el repositorio**
 
 ```powershell
-cd contextspool-publication
+cd contextspool-recorder
 ```
 
 **Compilar e instalar localmente**
@@ -255,5 +255,5 @@ El código original de ContextSpool se licencia bajo Apache-2.0. Consulte los av
   <a href="../tr/README.md">Türkçe</a>
 </p>
 
-<p>Fuente inglesa: <a href="https://github.com/XxGodlyXpertxX/contextspool-publication/blob/main/README.md">Git blob 30f1681b4333036ae55fc2dcc05dd02915da8206</a> · [Guía de traducción](../../../docs/translations/README.md)</p>
+<p>Fuente inglesa: <a href="https://github.com/XxGodlyXpertxX/contextspool-recorder/blob/main/README.md">Git blob fa1407dc2ca1b77a6a3a2c3815508b011ff0c647</a> · [Guía de traducción](../../../docs/translations/README.md)</p>
 

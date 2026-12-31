@@ -10,7 +10,7 @@
     <Description>Headless ContextSpool recorder and snapshot integration.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <RepositoryUrl>https://github.com/XxGodlyXpertxX/contextspool-publication</RepositoryUrl>
+    <RepositoryUrl>https://github.com/XxGodlyXpertxX/contextspool-recorder</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>diagnostics;logging;observability;flight-recorder;dotnet;windows</PackageTags>
   </PropertyGroup>

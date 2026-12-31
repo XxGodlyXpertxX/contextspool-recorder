@@ -20,3 +20,15 @@ Changing visibility, publishing a release, creating a version tag or distributin
 ## Provenance
 
 The initial tree was exported from reviewed development revision `77569150dae9635899453d23a4989f32d33275c0`. Its development history is retained separately. Original source and third-party licenses, notices and attribution remain in the tree. The initial publication commit records the owner's authorization of this snapshot and does not recreate historical authorship.
+
+## Access separation
+
+The owner is the only current repository collaborator. Development agents
+should work in the separate development repository and have no administrative
+or write access here. A shared owner-authenticated CLI session cannot be
+restricted by these repository rules. The owner must isolate that session
+from development agents. Do not create or revoke credentials as part of
+routine preparation.
+
+See the source-release checklist for the remaining owner decisions and the
+private vulnerability reporting activation check.

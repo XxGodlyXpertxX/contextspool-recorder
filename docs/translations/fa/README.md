@@ -36,7 +36,7 @@
 <div dir="ltr" align="left">
 
 ```powershell
-git clone https://github.com/XxGodlyXpertxX/contextspool-publication.git
+git clone https://github.com/XxGodlyXpertxX/contextspool-recorder.git
 ```
 
 </div>
@@ -46,7 +46,7 @@ git clone https://github.com/XxGodlyXpertxX/contextspool-publication.git
 <div dir="ltr" align="left">
 
 ```powershell
-cd contextspool-publication
+cd contextspool-recorder
 ```
 
 </div>
@@ -313,6 +313,6 @@ cargo run --locked --example recorder -- "$env:LOCALAPPDATA\ContextSpool-demo-$(
   <a href="../tr/README.md">Türkçe</a>
 </p>
 
-<p>منبع انگلیسی: <a href="https://github.com/XxGodlyXpertxX/contextspool-publication/blob/main/README.md">Git blob 30f1681b4333036ae55fc2dcc05dd02915da8206</a> · [راهنمای ترجمه](../../../docs/translations/README.md)</p>
+<p>منبع انگلیسی: <a href="https://github.com/XxGodlyXpertxX/contextspool-recorder/blob/main/README.md">Git blob fa1407dc2ca1b77a6a3a2c3815508b011ff0c647</a> · [راهنمای ترجمه](../../../docs/translations/README.md)</p>
 
 </div>

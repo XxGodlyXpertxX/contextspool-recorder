@@ -10,7 +10,7 @@ import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 
-REPO = "XxGodlyXpertxX/contextspool-publication"
+REPO = "XxGodlyXpertxX/contextspool-recorder"
 OWNER_ID = 286576989
 MANIFEST = "SOURCE-SHA256SUMS.txt"
 SAMPLE = "docs/tutorials/sample-synthetic.zip"

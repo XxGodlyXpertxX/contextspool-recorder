@@ -32,13 +32,13 @@
 **ソースをクローン**
 
 ```powershell
-git clone https://github.com/XxGodlyXpertxX/contextspool-publication.git
+git clone https://github.com/XxGodlyXpertxX/contextspool-recorder.git
 ```
 
 **ディレクトリに移動**
 
 ```powershell
-cd contextspool-publication
+cd contextspool-recorder
 ```
 
 **ローカルでビルドしてインストール**
@@ -255,5 +255,5 @@ ContextSpool 独自のソースコードは Apache-2.0 でライセンスされ�
   <a href="../tr/README.md">Türkçe</a>
 </p>
 
-<p>英語原文: <a href="https://github.com/XxGodlyXpertxX/contextspool-publication/blob/main/README.md">Git blob 30f1681b4333036ae55fc2dcc05dd02915da8206</a> · [翻訳ガイド](../../../docs/translations/README.md)</p>
+<p>英語原文: <a href="https://github.com/XxGodlyXpertxX/contextspool-recorder/blob/main/README.md">Git blob fa1407dc2ca1b77a6a3a2c3815508b011ff0c647</a> · [翻訳ガイド](../../../docs/translations/README.md)</p>
 

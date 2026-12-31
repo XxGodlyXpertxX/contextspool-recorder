@@ -32,13 +32,13 @@
 **Клонировать исходники**
 
 ```powershell
-git clone https://github.com/XxGodlyXpertxX/contextspool-publication.git
+git clone https://github.com/XxGodlyXpertxX/contextspool-recorder.git
 ```
 
 **Перейти в каталог**
 
 ```powershell
-cd contextspool-publication
+cd contextspool-recorder
 ```
 
 **Собрать и установить**
@@ -255,5 +255,5 @@ cargo run --locked --example recorder -- "$env:LOCALAPPDATA\ContextSpool-demo-$(
   <a href="../tr/README.md">Türkçe</a>
 </p>
 
-<p>Английский источник: <a href="https://github.com/XxGodlyXpertxX/contextspool-publication/blob/main/README.md">Git blob 30f1681b4333036ae55fc2dcc05dd02915da8206</a> · [Руководство по переводу](../../../docs/translations/README.md)</p>
+<p>Английский источник: <a href="https://github.com/XxGodlyXpertxX/contextspool-recorder/blob/main/README.md">Git blob fa1407dc2ca1b77a6a3a2c3815508b011ff0c647</a> · [Руководство по переводу](../../../docs/translations/README.md)</p>
 

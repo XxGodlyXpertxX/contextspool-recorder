@@ -32,13 +32,13 @@
 **克隆源码**
 
 ```powershell
-git clone https://github.com/XxGodlyXpertxX/contextspool-publication.git
+git clone https://github.com/XxGodlyXpertxX/contextspool-recorder.git
 ```
 
 **进入仓库**
 
 ```powershell
-cd contextspool-publication
+cd contextspool-recorder
 ```
 
 **本地构建和安装**
@@ -255,5 +255,5 @@ ContextSpool 原始源码采用 Apache-2.0 许可证。请查看依赖声明。�
   <a href="../tr/README.md">Türkçe</a>
 </p>
 
-<p>英文来源: <a href="https://github.com/XxGodlyXpertxX/contextspool-publication/blob/main/README.md">Git blob 30f1681b4333036ae55fc2dcc05dd02915da8206</a> · [翻译指南](../../../docs/translations/README.md)</p>
+<p>英文来源: <a href="https://github.com/XxGodlyXpertxX/contextspool-recorder/blob/main/README.md">Git blob fa1407dc2ca1b77a6a3a2c3815508b011ff0c647</a> · [翻译指南](../../../docs/translations/README.md)</p>
 
