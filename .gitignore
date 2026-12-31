@@ -1,0 +1,12 @@
+/target/
+**/bin/
+**/obj/
+__pycache__/
+*.pyc
+*.dmp
+*.pdb
+*.zip
+*.sha256
+!/samples/synthetic-demo.zip
+!/samples/empty.zip
+!/docs/tutorials/sample-synthetic.zip

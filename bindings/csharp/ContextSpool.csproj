@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>ContextSpool.Managed</AssemblyName>
+    <Nullable>disable</Nullable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <PackageId>ContextSpool.Managed</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>GodlyXpert;ContextSpool contributors</Authors>
+    <Description>Headless ContextSpool recorder and snapshot integration.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/XxGodlyXpertxX/contextspool-publication</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>diagnostics;logging;observability;flight-recorder;dotnet;windows</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="README.md" Pack="true" PackagePath="\" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="licenses/" />
+    <None Include="../../NOTICE.md" Pack="true" PackagePath="licenses/" />
+    <None Include="../../third-party-notices/**/*" Pack="true" PackagePath="licenses/third-party/" />
+    <None Include="$(NativeLibraryPath)" Condition="'$(NativeLibraryPath)' != ''" Pack="true"
+          PackagePath="runtimes/win-x64/native/contextspool.dll" />
+  </ItemGroup>
+  <Target Name="RequireNativeLibraryForPackage" BeforeTargets="GenerateNuspec">
+    <Error Condition="'$(NativeLibraryPath)' == '' or !Exists('$(NativeLibraryPath)')"
+           Text="Set NativeLibraryPath to the matching Windows x64 contextspool.dll before packing." />
+  </Target>
+</Project>

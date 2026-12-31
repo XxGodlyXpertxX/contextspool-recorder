@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ContextSpool.Diagnostics/ContextSpool.Diagnostics.csproj" />
+    <ProjectReference Include="../ContextSpool.DesktopBridge/ContextSpool.DesktopBridge.csproj" />
+  </ItemGroup>
+</Project>

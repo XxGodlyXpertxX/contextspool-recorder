@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)..\target\release\contextspool.dll')">
+    <None Include="$(MSBuildThisFileDirectory)..\target\release\contextspool.dll"
+          Link="contextspool.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

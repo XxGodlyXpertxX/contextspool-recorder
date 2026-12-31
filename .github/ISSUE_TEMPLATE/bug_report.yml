@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible ContextSpool problem
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "For security issues, use the private reporting route in SECURITY.md. Do not attach real diagnostic reports."
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce with synthetic data
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version and Windows architecture
+    validations:
+      required: true

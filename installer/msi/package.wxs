@@ -1,0 +1,58 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="ContextSpool" Manufacturer="ContextSpool contributors"
+           Version="$(var.ProductVersion)" ProductCode="$(var.ProductCode)"
+           UpgradeCode="{7C3D1081-0A17-4BB9-9DF3-993E55CF2588}"
+           Scope="perUser" InstallerVersion="500" Compressed="yes" Language="1033">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of ContextSpool is already installed."
+                  Schedule="afterInstallInitialize" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Property Id="CONTEXTSPOOL_BUILD_ID" Value="$(var.BuildIdentity)" />
+    <Property Id="CONTEXTSPOOL_PAYLOAD_ID" Value="$(var.PayloadIdentity)" />
+    <Property Id="LEGACY_CONTEXTSPOOL">
+      <RegistrySearch Id="FindLegacy" Root="HKCU"
+        Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\ContextSpool"
+        Name="InstallLocation" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="LEGACY_CONTEXTSPOOL_VERSION">
+      <RegistrySearch Id="FindLegacyVersion" Root="HKCU"
+        Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\ContextSpool"
+        Name="DisplayVersion" Type="raw" Bitness="always64" />
+    </Property>
+    <Launch Condition="Installed OR (NOT LEGACY_CONTEXTSPOOL AND NOT LEGACY_CONTEXTSPOOL_VERSION)"
+      Message="A legacy ContextSpool installation is registered. Migration or removal requires a separately reviewed procedure before installing this MSI." />
+    <Icon Id="ContextSpoolIcon" SourceFile="$(var.AssetRoot)\contextspool.ico" />
+    <Property Id="ARPPRODUCTICON" Value="ContextSpoolIcon" />
+    <Property Id="ARPCOMMENTS" Value="Local diagnostic tools for ContextSpool" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ContextSpoolFolder" Name="ContextSpool Desktop" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
+    <Feature Id="Core" Title="Shared runtime and notices" AllowAbsent="no" Display="hidden">
+      <ComponentGroupRef Id="CoreFiles" />
+    </Feature>
+    <Feature Id="Studio" Title="ContextSpool Studio" Description="Inspect local diagnostic bundles." Display="expand">
+      <ComponentGroupRef Id="StudioFiles" />
+      <Feature Id="StudioMenu" Title="Studio Start menu shortcut" Display="collapse">
+        <ComponentRef Id="StudioMenuLink" />
+      </Feature>
+      <Feature Id="StudioDesktop" Title="Studio desktop shortcut" Level="2">
+        <ComponentRef Id="StudioDesktopLink" />
+      </Feature>
+    </Feature>
+    <Feature Id="Reporter" Title="ContextSpool Reporter" Description="Review and export local diagnostic reports." Display="expand">
+      <ComponentGroupRef Id="ReporterFiles" />
+      <Feature Id="ReporterMenu" Title="Reporter Start menu shortcut" Display="collapse">
+        <ComponentRef Id="ReporterMenuLink" />
+      </Feature>
+      <Feature Id="ReporterDesktop" Title="Reporter desktop shortcut" Level="2">
+        <ComponentRef Id="ReporterDesktopLink" />
+      </Feature>
+    </Feature>
+    <ui:WixUI Id="WixUI_FeatureTree" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.AssetRoot)\license.rtf" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(var.AssetRoot)\banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(var.AssetRoot)\dialog.bmp" />
+  </Package>
+</Wix>

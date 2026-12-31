@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="CanvasBrush" Color="#0C1117"/>
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#111923"/>
+  <SolidColorBrush x:Key="RaisedBrush" Color="#17212D"/>
+  <SolidColorBrush x:Key="LineBrush" Color="#344353"/>
+  <SolidColorBrush x:Key="TextBrush" Color="#EDF2F7"/>
+  <SolidColorBrush x:Key="MutedBrush" Color="#A6B3C2"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="#35D6AE"/>
+  <SolidColorBrush x:Key="RowLineBrush" Color="#293645"/>
+  <SolidColorBrush x:Key="SelectionBrush" Color="#203A38"/>
+  <SolidColorBrush x:Key="AccentTextBrush" Color="#102A25"/>
+  <SolidColorBrush x:Key="TraceBrush" Color="#9CAABD"/>
+  <SolidColorBrush x:Key="WarningBrush" Color="#F5BD50"/>
+  <SolidColorBrush x:Key="ErrorBrush" Color="#F8797D"/>
+  <SolidColorBrush x:Key="InfoBrush" Color="#83BFFF"/>
+  <SolidColorBrush x:Key="FatalBrush" Color="#F877A4"/>
+  <SolidColorBrush x:Key="JsonKeyBrush" Color="#8ED5F8"/>
+  <SolidColorBrush x:Key="JsonStringBrush" Color="#F6D88B"/>
+  <SolidColorBrush x:Key="JsonNumberBrush" Color="#B1D8F3"/>
+  <SolidColorBrush x:Key="JsonLiteralBrush" Color="#D4B6FA"/>
+</ResourceDictionary>

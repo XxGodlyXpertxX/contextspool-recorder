@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../ContextSpool.Diagnostics/ContextSpool.Diagnostics.csproj" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../docs/branding/contextspool-mark.svg" LogicalName="ContextSpool.Brand.svg"/></ItemGroup>
+</Project>
