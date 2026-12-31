@@ -1,0 +1,27 @@
+{
+  "approved_visibility": "private",
+  "owner_id": 286576989,
+  "release": {
+    "assets": {
+      "ContextSpool-0.1.0-source.tar.gz": {
+        "digest": "sha256:a8de03aaf1813f3ae3742dd46827e86970a59830016180426aa65d6d83811327",
+        "size": 2592944
+      },
+      "ContextSpool-0.1.0-source.zip": {
+        "digest": "sha256:2cdbd6f0ba7508dcea1ca83f18406421e9c346f15c9b47656eef6514dee09a82",
+        "size": 3015048
+      },
+      "SHA256SUMS.txt": {
+        "digest": "sha256:487d707dbbec0163b43accabd4540bca1b1204226033c108496544969ea7463a",
+        "size": 195
+      }
+    },
+    "author_id": 286576989,
+    "body_sha256": "ea95c3284c7b5c4acc5dc515e911093575dcfe79806a9892f3b20329b0c74514",
+    "commit": "64a6a1ff23dd1498c330c744fa2bf22234539901",
+    "id": 505856403,
+    "name": "ContextSpool v0.1.0 \u2014 source-only pre-release",
+    "tag": "v0.1.0"
+  },
+  "repository_id": 1519940421
+}

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Read-only verification for the ContextSpool publication repository."""
 import argparse
+import datetime
+import hmac
 import hashlib
 import json
 import os
@@ -27,6 +29,10 @@ def run(*args):
 
 def api(endpoint):
     return json.loads(run("gh", "api", endpoint))
+
+
+def api_list(endpoint):
+    return [item for page in json.loads(run("gh", "api", "--paginate", "--slurp", endpoint)) for item in page]
 
 
 def safe_path(name):
@@ -101,9 +107,81 @@ def rules_locked(rulesets, target, required):
     return False
 
 
-def check_online(expected):
+def policy_bytes():
+    return (Path(__file__).resolve().parents[1] / "docs/publication-release-policy.json").read_bytes()
+
+
+def load_policy():
+    return json.loads(policy_bytes())
+
+
+def verify_visibility_approval(visibility, expected, policy, record=None, digest=None, now=None):
+    if visibility == "private":
+        if record is not None or digest is not None:
+            raise ValueError("Public approval is only accepted for a public check")
+        if policy.get("approved_visibility") != "private":
+            raise ValueError("Private baseline is not approved")
+        return
+    if visibility != "public" or record is None or not re.fullmatch(r"[0-9a-f]{64}", digest or ""):
+        raise ValueError("Public visibility requires an owner-approved record and its trusted SHA-256")
+    if len(record) > 8192 or not hmac.compare_digest(hashlib.sha256(record).hexdigest(), digest):
+        raise ValueError("Approval record digest mismatch")
+    approval = json.loads(record)
+    required = {
+        "decision": "approve-public-source-prerelease",
+        "owner_id": OWNER_ID,
+        "repository_id": policy["repository_id"],
+        "release_id": policy["release"]["id"],
+        "tag": policy["release"]["tag"],
+        "release_commit": policy["release"]["commit"],
+        "publication_commit": expected,
+        "policy_sha256": hashlib.sha256(policy_bytes()).hexdigest(),
+        "visibility": "public",
+    }
+    if set(approval) != set(required) | {"expires_utc"} or any(approval.get(k) != v for k, v in required.items()):
+        raise ValueError("Approval does not match this publication")
+    expires = datetime.datetime.fromisoformat(approval["expires_utc"].replace("Z", "+00:00"))
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    if expires.tzinfo is None or expires <= now:
+        raise ValueError("Approval has expired or lacks a timezone")
+
+
+def verify_release(releases, tag_object, policy):
+    approved = policy["release"]
+    if len(releases) != 1:
+        raise ValueError("Unexpected release inventory")
+    release = releases[0]
+    if (release.get("id") != approved["id"] or release.get("tag_name") != approved["tag"]
+            or release.get("target_commitish") != approved["commit"]
+            or release.get("draft") is not False or release.get("prerelease") is not True
+            or not release.get("published_at") or release.get("name") != approved["name"]
+            or (release.get("author") or {}).get("id") != approved["author_id"]):
+        raise ValueError("Release identity or state differs from approved prerelease")
+    if hashlib.sha256((release.get("body") or "").encode()).hexdigest() != approved["body_sha256"]:
+        raise ValueError("Release notes differ from approved text")
+    if tag_object.get("type") != "commit" or tag_object.get("sha") != approved["commit"]:
+        raise ValueError("Version tag does not point to the approved source commit")
+    assets = release.get("assets", [])
+    actual = {}
+    for asset in assets:
+        name = asset.get("name")
+        if name in actual or asset.get("state") != "uploaded":
+            raise ValueError("Duplicate or incomplete release asset")
+        actual[name] = {"size": asset.get("size"), "digest": asset.get("digest")}
+    if actual != approved["assets"]:
+        raise ValueError("Unexpected or changed release assets")
+    for name, value in actual.items():
+        if not (name.endswith(("-source.zip", "-source.tar.gz")) or name == "SHA256SUMS.txt"):
+            raise ValueError("Non-source release asset")
+        if not re.fullmatch(r"sha256:[0-9a-f]{64}", value["digest"] or "") or value["size"] <= 0:
+            raise ValueError("Invalid release asset digest or size")
+
+
+def check_online(expected, visibility="private", record=None, digest=None):
     if not re.fullmatch(r"[0-9a-f]{40}", expected or ""):
         raise ValueError("A full expected commit SHA is required")
+    policy = load_policy()
+    verify_visibility_approval(visibility, expected, policy, record, digest)
     if run("git", "status", "--porcelain").strip():
         raise ValueError("Checkout must be clean")
     if run("git", "rev-parse", "HEAD").decode().strip() != expected:
@@ -114,11 +192,22 @@ def check_online(expected):
     if api("user").get("id") != OWNER_ID:
         raise ValueError("Authenticated account is not the owner")
     repo = api("repos/" + REPO)
-    if repo.get("private") is not True or repo.get("owner", {}).get("id") != OWNER_ID:
-        raise ValueError("Repository must remain private and owner-controlled")
+    if (repo.get("id") != policy["repository_id"] or repo.get("full_name") != REPO
+            or (repo.get("owner") or {}).get("id") != OWNER_ID
+            or repo.get("visibility") != visibility or repo.get("private") is not (visibility == "private")):
+        raise ValueError("Repository identity or visibility differs from approval")
     if api("repos/" + REPO + "/actions/permissions").get("enabled") is not False:
         raise ValueError("Actions must remain disabled")
-    summaries = api("repos/" + REPO + "/rulesets")
+    collaborators = api_list("repos/" + REPO + "/collaborators?affiliation=all&per_page=100")
+    if any(c.get("id") != OWNER_ID for c in collaborators):
+        raise ValueError("Unexpected repository collaborator")
+    if api_list("repos/" + REPO + "/keys?per_page=100") or api_list("repos/" + REPO + "/invitations?per_page=100"):
+        raise ValueError("Unexpected deploy key or pending invitation")
+    for legacy in ("XxGodlyXpertxX/" + "contextspool" + "-source", "XxGodlyXpertxX/" + "contextspool"):
+        older = api("repos/" + legacy)
+        if older.get("private") is not True or (older.get("owner") or {}).get("id") != OWNER_ID:
+            raise ValueError("An older repository is no longer private and owner-controlled")
+    summaries = api_list("repos/" + REPO + "/rulesets?per_page=100")
     rulesets = [api("repos/" + REPO + "/rulesets/" + str(x["id"])) for x in summaries]
     if not rules_locked(rulesets, "branch", {"creation", "update", "deletion", "non_fast_forward"}):
         raise ValueError("All branches must be locked without bypass")
@@ -127,11 +216,15 @@ def check_online(expected):
     if api("repos/" + REPO + "/git/ref/heads/main")["object"]["sha"] != expected:
         raise ValueError("Remote main differs from approved commit")
     commit = api("repos/" + REPO + "/commits/" + expected)
-    if any((commit.get(role) or {}).get("id") != OWNER_ID for role in ("author", "committer")):
+    if commit.get("sha") != expected or any((commit.get(role) or {}).get("id") != OWNER_ID for role in ("author", "committer")):
         raise ValueError("GitHub author and committer must map to the owner")
-    releases = [item for page in json.loads(run("gh", "api", "--paginate", "--slurp", "repos/" + REPO + "/releases?per_page=100")) for item in page]
-    if any(x.get("draft") is not True for x in releases):
-        raise ValueError("A release is published")
+    release_commit = api("repos/" + REPO + "/commits/" + policy["release"]["commit"])
+    if (release_commit.get("sha") != policy["release"]["commit"]
+            or any((release_commit.get(role) or {}).get("id") != OWNER_ID for role in ("author", "committer"))):
+        raise ValueError("Release commit identity differs from approved owner")
+    tag = api("repos/" + REPO + "/git/ref/tags/" + policy["release"]["tag"])
+    releases = api_list("repos/" + REPO + "/releases?per_page=100")
+    verify_release(releases, tag["object"], policy)
     return commit["sha"]
 
 
@@ -141,16 +234,20 @@ def main():
     group.add_argument("--offline", action="store_true")
     group.add_argument("--online", action="store_true")
     parser.add_argument("--expected-commit")
+    parser.add_argument("--expected-visibility", choices=("private", "public"), default="private")
+    parser.add_argument("--approval-record", type=Path)
+    parser.add_argument("--approval-sha256")
     args = parser.parse_args()
     try:
         root = Path(run("git", "rev-parse", "--show-toplevel").decode().strip())
         os.chdir(root)
         count = check_tree(root)
         if args.online:
-            commit = check_online(args.expected_commit)
+            record = args.approval_record.read_bytes() if args.approval_record else None
+            commit = check_online(args.expected_commit, args.expected_visibility, record, args.approval_sha256)
             print("PASS online identity, privacy, locks and commit", commit)
         print("PASS source inventory and synthetic sample:", count, "checksums")
-    except (ValueError, OSError, KeyError, subprocess.CalledProcessError, zipfile.BadZipFile) as exc:
+    except (ValueError, OSError, KeyError, TypeError, subprocess.CalledProcessError, zipfile.BadZipFile) as exc:
         print("FAIL:", str(exc), file=sys.stderr)
         return 1
     return 0

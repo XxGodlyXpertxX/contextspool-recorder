@@ -6,12 +6,12 @@ Status: private draft only. Publication requires explicit owner approval.
 
 - [x] Apache-2.0 license, attribution and third-party notices retained.
 - [x] Source checksums, translation references and canonical links reviewed.
-- [ ] Approve the exact source commit, draft notes and source archive contents.
-- [ ] Verify GitHub account mapping and active branch and tag rules after the approved commit.
-- [ ] Confirm no binaries, private evidence or credentials are attached.
-- [ ] Separately authorize visibility and release publication.
+- [x] Approve the v0.1.0 source commit, notes and source archive contents.
+- [x] Verify GitHub account mapping and active branch and tag rules for the private prerelease.
+- [x] Confirm only source archives and checksums are attached.
+- [ ] Authorize public visibility for the existing source-only prerelease.
 - [ ] After public activation, enable private vulnerability reporting in
-  Settings → Security and quality → Advanced Security. Verify the reporting
+  Settings â†’ Security and quality â†’ Advanced Security. Verify the reporting
   form under Security from a non-maintainer account. Avoid personal contact data.
 
 ## Binary distribution
